@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-marble: #FCF9F7;
+  --vein-rose: #F3E3DF;
+  --rosegold-primary: #C88D7C;
+  --rosegold-light: #E8C3B8;
+  --gold-line: #C5A06D;
+  --espresso: #2B1B18;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-vibes: "Great Vibes", cursive;
+  --font-montserrat: "Montserrat", system-ui, sans-serif;
+  --font-poppins: "Poppins", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FCF9F7;
+  color: #2B1B18;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #FCF9F7;
+  color: #2B1B18;
+  overflow-x: hidden;
+}
+
+/* Botón CTA con degradado metálico interactivo y borde tipo hoja de los flyers */
+.btn-leaf-cta {
+  background: linear-gradient(90deg, #C88D7C 0%, #E8C3B8 50%, #C88D7C 100%);
+  background-size: 200% auto;
+  border-radius: 24px 4px 24px 4px;
+  color: #2B1B18;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 10px 25px -5px rgba(200, 141, 124, 0.45);
+}
+
+.btn-leaf-cta:hover {
+  background-position: right center;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -5px rgba(200, 141, 124, 0.6);
+}
+
+.btn-leaf-cta:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+.btn-leaf-outline {
+  border-radius: 24px 4px 24px 4px;
+  border: 1px solid #C5A06D;
+  background: rgba(252, 249, 247, 0.85);
+  color: #2B1B18;
+  transition: all 0.25s ease;
+}
+
+.btn-leaf-outline:hover {
+  background: #F3E3DF;
+  border-color: #C88D7C;
+}
+
+/* Tarjeta editorial con borde fino dorado */
+.luxury-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 160, 109, 0.42);
+  box-shadow: 0 14px 40px -10px rgba(43, 27, 24, 0.08);
+}
+
+/* Estilizado de barra deslizante (Slider de largo de uñas) */
+input[type="range"].ak-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, #F3E3DF 0%, #C88D7C 100%);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].ak-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 12px 2px 12px 2px;
+  background: linear-gradient(135deg, #C88D7C 0%, #E8C3B8 100%);
+  border: 2px solid #2B1B18;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43, 27, 24, 0.25);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].ak-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}

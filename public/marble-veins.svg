@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="veinRose" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E3DF" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#E8C3B8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#F3E3DF" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="veinGold" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C5A06D" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#C88D7C" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#C5A06D" stop-opacity="0.4" />
+    </linearGradient>
+    <filter id="softBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+  </defs>
+  <g fill="none" filter="url(#softBlur)">
+    <path d="M-50,180 C180,210 290,90 480,160 C670,230 780,420 960,390 C1080,370 1160,280 1250,310" stroke="url(#veinRose)" stroke-width="18" />
+    <path d="M-20,195 C190,225 305,110 470,175 C655,245 770,435 975,405 C1090,388 1150,295 1240,320" stroke="url(#veinGold)" stroke-width="2.5" />
+    <path d="M120,-40 C160,140 80,310 240,460 C400,610 620,540 790,710 C960,880 910,1060 1080,1240" stroke="url(#veinRose)" stroke-width="24" />
+    <path d="M135,-30 C175,150 95,305 250,455 C415,605 630,530 795,700 C965,870 925,1055 1090,1230" stroke="url(#veinGold)" stroke-width="2" />
+    <path d="M-80,740 C140,690 310,820 530,760 C750,700 840,520 1050,580 C1140,605 1190,670 1260,650" stroke="url(#veinRose)" stroke-width="14" />
+    <path d="M320,450 C430,510 490,640 610,690 C730,740 890,690 1020,790" stroke="url(#veinGold)" stroke-width="1.8" />
+    <path d="M-40,1020 C190,960 360,1090 590,1010 C820,930 950,810 1240,890" stroke="url(#veinRose)" stroke-width="20" />
+    <path d="M680,-30 C740,120 640,260 780,380 C920,500 1090,460 1240,560" stroke="url(#veinRose)" stroke-width="12" />
+  </g>
+</svg>

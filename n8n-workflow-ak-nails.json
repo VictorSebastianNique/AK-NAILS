@@ -1,0 +1,84 @@
+{
+  "name": "AK NAILS - Orquestación de Cotización IA, Google Calendar y Voucher WhatsApp",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ak-nails-booking",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-booking-trigger",
+      "name": "Webhook Reserva Web (Next.js)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "resource": "calendar",
+        "operation": "availability",
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "list"
+        },
+        "timeMin": "={{ $json.body.calendarEvent.start.dateTime }}",
+        "timeMax": "={{ $json.body.calendarEvent.end.dateTime }}",
+        "options": {
+          "timezone": "America/Lima"
+        }
+      },
+      "id": "gcal-freebusy-check",
+      "name": "Google Calendar FreeBusy Check",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "primary",
+          "mode": "list"
+        },
+        "start": "={{ $('Webhook Reserva Web (Next.js)').item.json.body.calendarEvent.start.dateTime }}",
+        "end": "={{ $('Webhook Reserva Web (Next.js)').item.json.body.calendarEvent.end.dateTime }}",
+        "additionalFields": {
+          "summary": "={{ $('Webhook Reserva Web (Next.js)').item.json.body.calendarEvent.summary }}",
+          "description": "={{ $('Webhook Reserva Web (Next.js)').item.json.body.calendarEvent.description }}",
+          "location": "AK NAILS Boutique Studio, Lima, Perú"
+        }
+      },
+      "id": "gcal-create-enriched-event",
+      "name": "Crear Evento Enriquecido en Google Calendar",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.2,
+      "position": [740, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Reserva Web (Next.js)": {
+      "main": [
+        [
+          {
+            "node": "Google Calendar FreeBusy Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar FreeBusy Check": {
+      "main": [
+        [
+          {
+            "node": "Crear Evento Enriquecido en Google Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
