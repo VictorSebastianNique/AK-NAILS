@@ -14,11 +14,16 @@ import {
   CheckCircle2,
   XCircle,
   MessageCircle,
+  Ruler,
+  Percent,
 } from "lucide-react";
 import {
   DEFAULT_PRICING_MATRIX,
+  LengthLevel,
   NailArtExtraId,
+  NailShapeId,
   PricingMatrix,
+  RemovalId,
   TechniqueId,
 } from "@/lib/pricing-matrix";
 import {
@@ -52,9 +57,17 @@ export function AdminPanelModal({
   onUpdateBookingStatus,
 }: AdminPanelModalProps) {
   const [activeTab, setActiveTab] = useState<
-    "citas" | "tarifario" | "extras" | "bloqueos" | "prompt_ia"
-  >("citas");
+    "citas" | "tarifario" | "suplementos" | "extras" | "bloqueos" | "prompt_ia"
+  >("tarifario");
   const [savedNotice, setSavedNotice] = useState(false);
+
+  const updateDepositPercentage = (value: number) => {
+    const clamped = Math.max(0, Math.min(100, Number.isNaN(value) ? 0 : value));
+    onUpdateMatrix({
+      ...matrix,
+      depositPercentage: clamped,
+    });
+  };
 
   const updateTechnique = (
     id: TechniqueId,
@@ -67,7 +80,58 @@ export function AdminPanelModal({
         ...matrix.techniques,
         [id]: {
           ...matrix.techniques[id],
-          [field]: Math.max(0, value),
+          [field]: Math.max(0, Number.isNaN(value) ? 0 : value),
+        },
+      },
+    });
+  };
+
+  const updateLength = (
+    level: LengthLevel,
+    field: "priceAdd" | "minutesAdd",
+    value: number
+  ) => {
+    onUpdateMatrix({
+      ...matrix,
+      lengths: {
+        ...matrix.lengths,
+        [level]: {
+          ...matrix.lengths[level],
+          [field]: Math.max(0, Number.isNaN(value) ? 0 : value),
+        },
+      },
+    });
+  };
+
+  const updateShape = (
+    id: NailShapeId,
+    field: "priceAdd" | "minutesAdd",
+    value: number
+  ) => {
+    onUpdateMatrix({
+      ...matrix,
+      shapes: {
+        ...matrix.shapes,
+        [id]: {
+          ...matrix.shapes[id],
+          [field]: Math.max(0, Number.isNaN(value) ? 0 : value),
+        },
+      },
+    });
+  };
+
+  const updateRemoval = (
+    id: RemovalId,
+    field: "priceAdd" | "minutesAdd",
+    value: number
+  ) => {
+    onUpdateMatrix({
+      ...matrix,
+      removals: {
+        ...matrix.removals,
+        [id]: {
+          ...matrix.removals[id],
+          [field]: Math.max(0, Number.isNaN(value) ? 0 : value),
         },
       },
     });
@@ -84,7 +148,7 @@ export function AdminPanelModal({
         ...matrix.extras,
         [id]: {
           ...matrix.extras[id],
-          [field]: Math.max(0, value),
+          [field]: Math.max(0, Number.isNaN(value) ? 0 : value),
         },
       },
     });
@@ -111,6 +175,22 @@ export function AdminPanelModal({
     }
   };
 
+  const handleResetDefaults = async () => {
+    onUpdateMatrix(DEFAULT_PRICING_MATRIX);
+    try {
+      await fetch("/api/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pricingMatrix: DEFAULT_PRICING_MATRIX,
+          blockedSlots,
+        }),
+      });
+    } catch (err) {
+      console.error("Error restaurando tarifas por defecto:", err);
+    }
+  };
+
   const candidateHours = [
     "09:30",
     "10:30",
@@ -122,6 +202,8 @@ export function AdminPanelModal({
     "17:30",
     "18:30",
   ];
+
+  const lengthLevels: LengthLevel[] = [1, 2, 3, 4, 5];
 
   return (
     <AnimatePresence>
@@ -144,7 +226,7 @@ export function AdminPanelModal({
                     Panel Administrativo · AK NAILS Studio
                   </span>
                   <h3 className="font-playfair text-2xl font-semibold text-espresso">
-                    Control de Agenda, Tarifario y Motor IA
+                    Editor de Precios, Adelantos, Agenda y Motor IA
                   </h3>
                 </div>
               </div>
@@ -162,28 +244,33 @@ export function AdminPanelModal({
             <div className="flex flex-wrap gap-2">
               {[
                 {
-                  id: "citas" as const,
-                  label: `Citas Registradas (${bookings.filter((b) => b.status !== "cancelada").length})`,
-                  icon: CalendarCheck,
-                },
-                {
                   id: "tarifario" as const,
-                  label: "Sistemas Base (S/ y Min)",
+                  label: "Precios Base y Adelanto",
                   icon: DollarSign,
                 },
                 {
+                  id: "suplementos" as const,
+                  label: "Largos, Formas y Retiros",
+                  icon: Ruler,
+                },
+                {
                   id: "extras" as const,
-                  label: "Extras Nail Art por Uña",
+                  label: "Extras Nail Art",
                   icon: Clock,
                 },
                 {
+                  id: "citas" as const,
+                  label: `Citas (${bookings.filter((b) => b.status !== "cancelada").length})`,
+                  icon: CalendarCheck,
+                },
+                {
                   id: "bloqueos" as const,
-                  label: "Bloquear Horarios",
+                  label: "Horarios Bloqueados",
                   icon: CalendarOff,
                 },
                 {
                   id: "prompt_ia" as const,
-                  label: "Prompt & Esquema JSON IA",
+                  label: "Prompt & JSON IA",
                   icon: Code2,
                 },
               ].map((t) => {
@@ -206,7 +293,374 @@ export function AdminPanelModal({
               })}
             </div>
 
-            {/* Tab 0: Citas Agendadas */}
+            {/* Tab 1: Sistemas Base + Política de Adelanto (%) */}
+            {activeTab === "tarifario" && (
+              <div className="space-y-4">
+                {/* Tarjeta Editable de Política de Adelanto (50% por defecto) */}
+                <div className="p-4 rounded-leaf-sm bg-marble-rose/55 border border-gold/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-1.5">
+                      <Percent className="w-4 h-4 text-rosegold-dark" />
+                      <span className="text-sm font-semibold text-espresso">
+                        Política de Adelanto para Reservar (Yape / Plin)
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-espresso-soft">
+                      Porcentaje del total cotizado que se solicita como adelanto
+                      para confirmar la cita.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {[30, 50, 100].map((pct) => (
+                      <button
+                        key={pct}
+                        type="button"
+                        onClick={() => updateDepositPercentage(pct)}
+                        className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                          matrix.depositPercentage === pct
+                            ? "bg-espresso text-marble border-espresso"
+                            : "bg-white text-espresso border-gold/50 hover:bg-marble-rose"
+                        }`}
+                      >
+                        {pct}%
+                      </button>
+                    ))}
+                    <div className="flex items-center gap-1 ml-1">
+                      <input
+                        type="number"
+                        min={0}
+                        max={100}
+                        value={matrix.depositPercentage}
+                        onChange={(e) =>
+                          updateDepositPercentage(Number(e.target.value))
+                        }
+                        aria-label="Porcentaje de adelanto"
+                        className="w-16 px-2.5 py-1.5 rounded-lg border border-gold/60 bg-white text-xs font-bold text-espresso text-center"
+                      />
+                      <span className="text-xs font-bold text-espresso">%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-xs text-espresso-soft">
+                  Edita el precio base (S/) y la duración (min) de cada técnica.
+                  Los cambios actualizan el cotizador al instante y se guardan
+                  permanentemente al pulsar <strong>Guardar Cambios</strong>.
+                </p>
+
+                <div className="space-y-2.5">
+                  {(Object.keys(matrix.techniques) as TechniqueId[]).map(
+                    (techId) => {
+                      const tech = matrix.techniques[techId];
+                      return (
+                        <div
+                          key={techId}
+                          className="p-3.5 rounded-leaf-sm bg-white border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        >
+                          <div>
+                            <p className="text-sm font-semibold text-espresso">
+                              {tech.name}
+                            </p>
+                            <p className="text-[11px] text-espresso-muted">
+                              {tech.subtitle}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <label className="text-xs text-espresso-soft flex items-center gap-1.5">
+                              <span>Precio ({matrix.currencySymbol}):</span>
+                              <input
+                                type="number"
+                                step="1"
+                                min={0}
+                                value={tech.basePrice}
+                                onChange={(e) =>
+                                  updateTechnique(
+                                    techId,
+                                    "basePrice",
+                                    Number(e.target.value)
+                                  )
+                                }
+                                className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
+                              />
+                            </label>
+                            <label className="text-xs text-espresso-soft flex items-center gap-1.5">
+                              <span>Minutos:</span>
+                              <input
+                                type="number"
+                                step="5"
+                                min={0}
+                                value={tech.baseMinutes}
+                                onChange={(e) =>
+                                  updateTechnique(
+                                    techId,
+                                    "baseMinutes",
+                                    Number(e.target.value)
+                                  )
+                                }
+                                className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
+                              />
+                            </label>
+                          </div>
+                        </div>
+                      );
+                    }
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Tab 2: Largos (#1-#5), Formas y Retiros Previos */}
+            {activeTab === "suplementos" && (
+              <div className="space-y-6">
+                {/* Largos */}
+                <div className="space-y-2.5">
+                  <h4 className="font-montserrat text-xs uppercase tracking-[0.16em] text-rosegold-dark font-bold">
+                    Suplementos por Nivel de Largo (#1 al #5)
+                  </h4>
+                  {lengthLevels.map((lvl) => {
+                    const item = matrix.lengths[lvl];
+                    return (
+                      <div
+                        key={lvl}
+                        className="p-3 rounded-leaf-sm bg-white border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      >
+                        <div>
+                          <p className="text-xs sm:text-sm font-semibold text-espresso">
+                            {item.label}
+                          </p>
+                          <p className="text-[11px] text-espresso-muted">
+                            Referencia: {item.mmApprox}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <label className="text-xs text-espresso-soft flex items-center gap-1.5">
+                            <span>+{matrix.currencySymbol}:</span>
+                            <input
+                              type="number"
+                              min={0}
+                              value={item.priceAdd}
+                              onChange={(e) =>
+                                updateLength(
+                                  lvl,
+                                  "priceAdd",
+                                  Number(e.target.value)
+                                )
+                              }
+                              className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
+                            />
+                          </label>
+                          <label className="text-xs text-espresso-soft flex items-center gap-1.5">
+                            <span>+Min:</span>
+                            <input
+                              type="number"
+                              min={0}
+                              value={item.minutesAdd}
+                              onChange={(e) =>
+                                updateLength(
+                                  lvl,
+                                  "minutesAdd",
+                                  Number(e.target.value)
+                                )
+                              }
+                              className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
+                            />
+                          </label>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Formas */}
+                <div className="space-y-2.5">
+                  <h4 className="font-montserrat text-xs uppercase tracking-[0.16em] text-rosegold-dark font-bold">
+                    Suplementos por Forma / Geometría de Punta
+                  </h4>
+                  {(Object.keys(matrix.shapes) as NailShapeId[]).map(
+                    (shapeId) => {
+                      const shape = matrix.shapes[shapeId];
+                      return (
+                        <div
+                          key={shapeId}
+                          className="p-3 rounded-leaf-sm bg-white border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        >
+                          <div>
+                            <p className="text-xs sm:text-sm font-semibold text-espresso">
+                              {shape.name}
+                            </p>
+                            <p className="text-[11px] text-espresso-muted">
+                              {shape.description}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <label className="text-xs text-espresso-soft flex items-center gap-1.5">
+                              <span>+{matrix.currencySymbol}:</span>
+                              <input
+                                type="number"
+                                min={0}
+                                value={shape.priceAdd}
+                                onChange={(e) =>
+                                  updateShape(
+                                    shapeId,
+                                    "priceAdd",
+                                    Number(e.target.value)
+                                  )
+                                }
+                                className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
+                              />
+                            </label>
+                            <label className="text-xs text-espresso-soft flex items-center gap-1.5">
+                              <span>+Min:</span>
+                              <input
+                                type="number"
+                                min={0}
+                                value={shape.minutesAdd}
+                                onChange={(e) =>
+                                  updateShape(
+                                    shapeId,
+                                    "minutesAdd",
+                                    Number(e.target.value)
+                                  )
+                                }
+                                className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
+                              />
+                            </label>
+                          </div>
+                        </div>
+                      );
+                    }
+                  )}
+                </div>
+
+                {/* Retiros Previos */}
+                <div className="space-y-2.5">
+                  <h4 className="font-montserrat text-xs uppercase tracking-[0.16em] text-rosegold-dark font-bold">
+                    Precios de Retiro de Sistema Previo
+                  </h4>
+                  {(Object.keys(matrix.removals) as RemovalId[])
+                    .filter((id) => id !== "ninguno")
+                    .map((remId) => {
+                      const rem = matrix.removals[remId];
+                      return (
+                        <div
+                          key={remId}
+                          className="p-3 rounded-leaf-sm bg-white border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        >
+                          <div>
+                            <p className="text-xs sm:text-sm font-semibold text-espresso">
+                              {rem.name}
+                            </p>
+                            <p className="text-[11px] text-espresso-muted">
+                              {rem.subtitle}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <label className="text-xs text-espresso-soft flex items-center gap-1.5">
+                              <span>Precio ({matrix.currencySymbol}):</span>
+                              <input
+                                type="number"
+                                min={0}
+                                value={rem.priceAdd}
+                                onChange={(e) =>
+                                  updateRemoval(
+                                    remId,
+                                    "priceAdd",
+                                    Number(e.target.value)
+                                  )
+                                }
+                                className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
+                              />
+                            </label>
+                            <label className="text-xs text-espresso-soft flex items-center gap-1.5">
+                              <span>Minutos:</span>
+                              <input
+                                type="number"
+                                min={0}
+                                value={rem.minutesAdd}
+                                onChange={(e) =>
+                                  updateRemoval(
+                                    remId,
+                                    "minutesAdd",
+                                    Number(e.target.value)
+                                  )
+                                }
+                                className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
+                              />
+                            </label>
+                          </div>
+                        </div>
+                      );
+                    })}
+                </div>
+              </div>
+            )}
+
+            {/* Tab 3: Extras Nail Art */}
+            {activeTab === "extras" && (
+              <div className="space-y-3">
+                <p className="text-xs text-espresso-soft">
+                  Ajusta el costo por uña ({matrix.currencySymbol}) y tiempo
+                  adicional por cada elemento de decoración.
+                </p>
+                {(Object.keys(matrix.extras) as NailArtExtraId[]).map(
+                  (extraId) => {
+                    const extra = matrix.extras[extraId];
+                    return (
+                      <div
+                        key={extraId}
+                        className="p-3.5 rounded-leaf-sm bg-white border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      >
+                        <div>
+                          <p className="text-sm font-semibold text-espresso">
+                            {extra.name}
+                          </p>
+                          <p className="text-[11px] text-espresso-muted">
+                            {extra.description}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <label className="text-xs text-espresso-soft flex items-center gap-1.5">
+                            <span>{matrix.currencySymbol} x uña:</span>
+                            <input
+                              type="number"
+                              step="0.5"
+                              min={0}
+                              value={extra.pricePerNail}
+                              onChange={(e) =>
+                                updateExtra(
+                                  extraId,
+                                  "pricePerNail",
+                                  Number(e.target.value)
+                                )
+                              }
+                              className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
+                            />
+                          </label>
+                          <label className="text-xs text-espresso-soft flex items-center gap-1.5">
+                            <span>Min x uña:</span>
+                            <input
+                              type="number"
+                              min={0}
+                              value={extra.minutesPerNail}
+                              onChange={(e) =>
+                                updateExtra(
+                                  extraId,
+                                  "minutesPerNail",
+                                  Number(e.target.value)
+                                )
+                              }
+                              className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
+                            />
+                          </label>
+                        </div>
+                      </div>
+                    );
+                  }
+                )}
+              </div>
+            )}
+
+            {/* Tab 4: Citas Agendadas */}
             {activeTab === "citas" && (
               <div className="space-y-3">
                 <p className="text-xs text-espresso-soft">
@@ -262,8 +716,11 @@ export function AdminPanelModal({
                             <strong className="uppercase">
                               {bk.paymentMethod}
                             </strong>{" "}
-                            (Total: S/ {bk.quote.totalPrice.toFixed(2)} |
-                            Duración: {bk.quote.formattedDuration})
+                            (Total: {matrix.currencySymbol}{" "}
+                            {bk.quote.totalPrice.toFixed(2)} · Adelanto:{" "}
+                            {matrix.currencySymbol}{" "}
+                            {bk.quote.depositAmount.toFixed(2)} | Duración:{" "}
+                            {bk.quote.formattedDuration})
                           </p>
                         </div>
 
@@ -313,129 +770,7 @@ export function AdminPanelModal({
               </div>
             )}
 
-            {/* Tab 1: Sistemas Base */}
-            {activeTab === "tarifario" && (
-              <div className="space-y-3">
-                <p className="text-xs text-espresso-soft">
-                  Cualquier cambio aquí actualiza instantáneamente el Motor
-                  Determinista del Cotizador y se guarda en la base de datos del
-                  servidor.
-                </p>
-                {(Object.keys(matrix.techniques) as TechniqueId[]).map(
-                  (techId) => {
-                    const tech = matrix.techniques[techId];
-                    return (
-                      <div
-                        key={techId}
-                        className="p-3.5 rounded-leaf-sm bg-white border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                      >
-                        <div>
-                          <p className="text-sm font-semibold text-espresso">
-                            {tech.name}
-                          </p>
-                          <p className="text-[11px] text-espresso-muted">
-                            {tech.subtitle}
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <label className="text-xs text-espresso-soft flex items-center gap-1.5">
-                            <span>Precio (S/):</span>
-                            <input
-                              type="number"
-                              value={tech.basePrice}
-                              onChange={(e) =>
-                                updateTechnique(
-                                  techId,
-                                  "basePrice",
-                                  Number(e.target.value)
-                                )
-                              }
-                              className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
-                            />
-                          </label>
-                          <label className="text-xs text-espresso-soft flex items-center gap-1.5">
-                            <span>Minutos:</span>
-                            <input
-                              type="number"
-                              value={tech.baseMinutes}
-                              onChange={(e) =>
-                                updateTechnique(
-                                  techId,
-                                  "baseMinutes",
-                                  Number(e.target.value)
-                                )
-                              }
-                              className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
-                            />
-                          </label>
-                        </div>
-                      </div>
-                    );
-                  }
-                )}
-              </div>
-            )}
-
-            {/* Tab 2: Extras Nail Art */}
-            {activeTab === "extras" && (
-              <div className="space-y-3">
-                {(Object.keys(matrix.extras) as NailArtExtraId[]).map(
-                  (extraId) => {
-                    const extra = matrix.extras[extraId];
-                    return (
-                      <div
-                        key={extraId}
-                        className="p-3.5 rounded-leaf-sm bg-white border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                      >
-                        <div>
-                          <p className="text-sm font-semibold text-espresso">
-                            {extra.name}
-                          </p>
-                          <p className="text-[11px] text-espresso-muted">
-                            {extra.description}
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <label className="text-xs text-espresso-soft flex items-center gap-1.5">
-                            <span>S/ x uña:</span>
-                            <input
-                              type="number"
-                              step="0.5"
-                              value={extra.pricePerNail}
-                              onChange={(e) =>
-                                updateExtra(
-                                  extraId,
-                                  "pricePerNail",
-                                  Number(e.target.value)
-                                )
-                              }
-                              className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
-                            />
-                          </label>
-                          <label className="text-xs text-espresso-soft flex items-center gap-1.5">
-                            <span>Min x uña:</span>
-                            <input
-                              type="number"
-                              value={extra.minutesPerNail}
-                              onChange={(e) =>
-                                updateExtra(
-                                  extraId,
-                                  "minutesPerNail",
-                                  Number(e.target.value)
-                                )
-                              }
-                              className="w-20 px-2.5 py-1.5 rounded-lg border border-gold/50 text-xs font-semibold text-espresso"
-                            />
-                          </label>
-                        </div>
-                      </div>
-                    );
-                  }
-                )}
-              </div>
-            )}
-
-            {/* Tab 3: Bloqueo de Horarios */}
+            {/* Tab 5: Bloqueo de Horarios */}
             {activeTab === "bloqueos" && (
               <div className="space-y-4">
                 <p className="text-xs text-espresso-soft">
@@ -464,7 +799,7 @@ export function AdminPanelModal({
               </div>
             )}
 
-            {/* Tab 4: Prompt & Esquema JSON de IA */}
+            {/* Tab 6: Prompt & Esquema JSON de IA */}
             {activeTab === "prompt_ia" && (
               <div className="space-y-4 text-xs">
                 <div>
@@ -490,7 +825,7 @@ export function AdminPanelModal({
             <div className="flex items-center justify-between border-t border-gold/30 pt-4">
               <button
                 type="button"
-                onClick={() => onUpdateMatrix(DEFAULT_PRICING_MATRIX)}
+                onClick={handleResetDefaults}
                 className="inline-flex items-center gap-1.5 text-xs text-espresso-muted hover:text-espresso"
               >
                 <RotateCcw className="w-3.5 h-3.5" />

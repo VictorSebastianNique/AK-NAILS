@@ -7,9 +7,9 @@ import {
 } from "@/lib/ai-vision-schema";
 import {
   calculateDeterministicQuote,
-  DEFAULT_PRICING_MATRIX,
   QuoteSelection,
 } from "@/lib/pricing-matrix";
+import { readDatabase } from "@/lib/server-db";
 
 const SMART_DEMO_PRESETS: Record<string, AKNailsVisionAnalysis> = {
   glazed: {
@@ -185,9 +185,10 @@ export async function POST(req: NextRequest) {
       detectedTags: analysis.etiquetasDetectadas,
     };
 
+    const db = readDatabase();
     const deterministicQuote = calculateDeterministicQuote(
       suggestedSelection,
-      DEFAULT_PRICING_MATRIX
+      db.pricingMatrix
     );
 
     return NextResponse.json({

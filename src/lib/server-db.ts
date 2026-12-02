@@ -69,8 +69,8 @@ function getInitialDatabase(): AkNailsDatabase {
           ],
         },
         quote: {
-          totalPrice: 142,
-          depositAmount: 42.6,
+          totalPrice: 137,
+          depositAmount: 68.5,
           totalMinutes: 150,
           formattedDuration: "2 horas y 30 min",
           technicalSummary:
@@ -79,7 +79,7 @@ function getInitialDatabase(): AkNailsDatabase {
             {
               label: "Extensión Esculpida en Polygel",
               category: "base",
-              price: 95,
+              price: 90,
               minutes: 105,
             },
             {

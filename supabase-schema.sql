@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS public.ak_pricing_config (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   config_key TEXT UNIQUE NOT NULL DEFAULT 'default_salon_matrix',
   currency_symbol TEXT NOT NULL DEFAULT 'S/',
-  deposit_percentage NUMERIC(5,2) NOT NULL DEFAULT 30.00,
+  deposit_percentage NUMERIC(5,2) NOT NULL DEFAULT 50.00,
   matrix_json JSONB NOT NULL,
   blocked_slots JSONB NOT NULL DEFAULT '[]'::jsonb,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()

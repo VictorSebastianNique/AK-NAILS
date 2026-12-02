@@ -78,7 +78,7 @@ export interface RemovalOption {
 
 export interface PricingMatrix {
   currencySymbol: string;
-  depositPercentage: number; // Ej. 30% de adelanto vía Yape/Plin para confirmar
+  depositPercentage: number; // Porcentaje de adelanto vía Yape/Plin para confirmar (por defecto 50%)
   techniques: Record<TechniqueId, TechniqueOption>;
   shapes: Record<NailShapeId, ShapeOption>;
   lengths: Record<LengthLevel, LengthOption>;
@@ -115,7 +115,7 @@ export interface DeterministicQuoteResult {
 
 export const DEFAULT_PRICING_MATRIX: PricingMatrix = {
   currencySymbol: "S/",
-  depositPercentage: 30,
+  depositPercentage: 50,
   techniques: {
     semipermanente: {
       id: "semipermanente",
@@ -124,7 +124,7 @@ export const DEFAULT_PRICING_MATRIX: PricingMatrix = {
       subtitle: "Sobre el largo de tu uña natural",
       description:
         "Limpieza profunda de cutícula en seco, nivelación ligera y color de larga duración (21 días de brillo espejo).",
-      basePrice: 50,
+      basePrice: 45,
       baseMinutes: 60,
       allowsExtension: false,
       recommendedFor: "Uñas naturales cortas o medias que buscan acabado impecable",
@@ -136,7 +136,7 @@ export const DEFAULT_PRICING_MATRIX: PricingMatrix = {
       subtitle: "Refuerzo estructural sobre uña natural",
       description:
         "Capa protectora de gel constructor que aporta dureza y evita quiebres sobre el largo de tu propia uña.",
-      basePrice: 70,
+      basePrice: 65,
       baseMinutes: 75,
       allowsExtension: false,
       recommendedFor: "Uñas quebradizas o clientas que quieren dejar crecer su uña",
@@ -148,7 +148,7 @@ export const DEFAULT_PRICING_MATRIX: PricingMatrix = {
       subtitle: "Extensión ultraligera de aspecto natural",
       description:
         "Tips compuestos 100% de gel orgánico adheridos con base niveladora. Acabado delgado, flexible y sin olor.",
-      basePrice: 85,
+      basePrice: 80,
       baseMinutes: 90,
       allowsExtension: true,
       recommendedFor: "Extensiones rápidas, ligeras y simétricas hasta largo #3",
@@ -160,7 +160,7 @@ export const DEFAULT_PRICING_MATRIX: PricingMatrix = {
       subtitle: "Lo mejor del acrílico y el gel sin monómero",
       description:
         "Estructura híbrida esculpida a medida: resistente como el acrílico pero ligera y flexible como el gel.",
-      basePrice: 95,
+      basePrice: 90,
       baseMinutes: 105,
       allowsExtension: true,
       recommendedFor: "Almendradas y Coffin elegantes con alta durabilidad",
@@ -172,7 +172,7 @@ export const DEFAULT_PRICING_MATRIX: PricingMatrix = {
       subtitle: "Máxima resistencia y arquitectura de salón",
       description:
         "Esculpido profesional de alta precisión, ideal para largos superiores, encapsulados o diseños estructurales.",
-      basePrice: 100,
+      basePrice: 85,
       baseMinutes: 115,
       allowsExtension: true,
       recommendedFor: "Largos #3 a #5, encapsulados y máxima resistencia diaria",

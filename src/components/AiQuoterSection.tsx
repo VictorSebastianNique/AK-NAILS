@@ -441,7 +441,7 @@ export function AiQuoterSection({
                         >
                           🔄{" "}
                           {selection.removalId === "ninguno"
-                            ? "Agregar retiro de sistema previo (+S/ 25)"
+                            ? `Agregar retiro de sistema previo (+${matrix.currencySymbol} ${matrix.removals.sistema_previo.priceAdd})`
                             : "Quitar retiro previo"}
                         </button>
                         <button
@@ -935,6 +935,14 @@ export function AiQuoterSection({
               </span>
               <span className="font-semibold text-espresso">
                 {quote.formattedDuration} ({quote.totalMinutes} min)
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-xs text-espresso-soft pt-1 border-t border-gold/25">
+              <span className="font-medium">
+                Adelanto para reservar ({matrix.depositPercentage}%):
+              </span>
+              <span className="font-semibold text-rosegold-dark">
+                {matrix.currencySymbol} {quote.depositAmount.toFixed(2)} (Yape / Plin)
               </span>
             </div>
           </div>
