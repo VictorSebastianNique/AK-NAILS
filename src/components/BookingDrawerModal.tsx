@@ -497,15 +497,23 @@ export function BookingDrawerModal({
               >
                 <div className="luxury-card rounded-leaf p-6 border-2 border-gold relative overflow-hidden">
                   <div className="flex items-center justify-between border-b border-gold/30 pb-4 mb-4">
-                    <div>
-                      <span className="font-vibes text-3xl text-rosegold block">
-                        AK Nails Boutique
-                      </span>
-                      <span className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-espresso-muted font-bold">
-                        Voucher Oficial de Reserva · #{confirmation.bookingCode}
-                      </span>
+                    <div className="flex items-center gap-3">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/ak-nails-logo.png"
+                        alt="AK NAILS Logo Oficial"
+                        className="w-14 h-14 rounded-full object-cover border border-gold/60 shadow-sm bg-marble shrink-0"
+                      />
+                      <div>
+                        <span className="font-vibes text-3xl text-rosegold block leading-none">
+                          AK Nails Boutique
+                        </span>
+                        <span className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-espresso-muted font-bold block mt-1">
+                          Voucher Oficial de Reserva · #{confirmation.bookingCode}
+                        </span>
+                      </div>
                     </div>
-                    <CheckCircle2 className="w-8 h-8 text-rosegold-dark" />
+                    <CheckCircle2 className="w-8 h-8 text-rosegold-dark shrink-0" />
                   </div>
 
                   <div className="grid grid-cols-2 gap-4 text-xs mb-4">

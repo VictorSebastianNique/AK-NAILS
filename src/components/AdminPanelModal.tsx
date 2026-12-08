@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
-  Settings,
   DollarSign,
   Clock,
   CalendarOff,
@@ -218,9 +217,12 @@ export function AdminPanelModal({
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-gold/30 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-rosegold-metallic flex items-center justify-center">
-                  <Settings className="w-5 h-5 text-espresso" />
-                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/ak-nails-logo.png"
+                  alt="AK NAILS Logo Oficial"
+                  className="w-12 h-12 rounded-full object-cover border border-gold/60 shadow-sm bg-marble shrink-0"
+                />
                 <div>
                   <span className="font-montserrat text-[10px] uppercase tracking-[0.22em] text-rosegold-dark font-bold block">
                     Panel Administrativo · AK NAILS Studio

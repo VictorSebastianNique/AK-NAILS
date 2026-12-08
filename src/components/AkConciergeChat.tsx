@@ -209,9 +209,12 @@ export function AkConciergeChat({
             {/* Cabecera del Chat */}
             <div className="bg-rosegold-metallic px-4 py-3.5 flex items-center justify-between border-b border-gold/40">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-espresso text-marble flex items-center justify-center font-playfair font-bold text-sm">
-                  AK
-                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/ak-nails-logo.png"
+                  alt="AK NAILS"
+                  className="w-9 h-9 rounded-full object-cover border border-gold bg-marble shadow-sm"
+                />
                 <div>
                   <span className="font-playfair font-bold text-sm text-espresso block leading-none">
                     AK Concierge IA

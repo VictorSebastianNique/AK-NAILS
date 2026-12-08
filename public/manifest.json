@@ -9,9 +9,9 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/marble-veins.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/ak-nails-logo.png",
+      "sizes": "571x571",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

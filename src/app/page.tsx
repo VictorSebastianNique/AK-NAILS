@@ -120,11 +120,12 @@ export default function HomePage() {
       <header className="sticky top-0 z-30 backdrop-blur-md bg-marble/85 border-b border-gold/30">
         <div className="max-w-6xl mx-auto px-4 h-16 sm:h-20 flex items-center justify-between">
           <a href="#" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-leaf-sm bg-rosegold-metallic flex items-center justify-center border border-gold shadow-sm">
-              <span className="font-playfair font-bold text-lg sm:text-xl tracking-wider text-espresso">
-                AK
-              </span>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/ak-nails-logo.png"
+              alt="AK NAILS Logo Oficial"
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border border-gold/60 shadow-sm group-hover:scale-105 transition-transform bg-marble"
+            />
             <div>
               <span className="font-playfair font-bold text-lg sm:text-xl tracking-[0.18em] text-espresso block leading-none">
                 AK NAILS
@@ -352,9 +353,12 @@ export default function HomePage() {
       <footer className="mt-12 border-t border-gold/30 bg-marble-warm/70 py-10 px-4">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso-soft">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-leaf-sm bg-rosegold-metallic flex items-center justify-center font-playfair font-bold text-espresso">
-              AK
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/ak-nails-logo.png"
+              alt="AK NAILS Logo Oficial"
+              className="w-11 h-11 rounded-full object-cover border border-gold/60 shadow-sm bg-marble"
+            />
             <div>
               <p className="font-playfair font-semibold text-espresso text-sm">
                 AK NAILS · Boutique Nail Studio

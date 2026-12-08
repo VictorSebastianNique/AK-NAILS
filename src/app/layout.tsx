@@ -2,10 +2,21 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aknails.onrender.com"),
   title: "AK NAILS | Boutique Nail Studio & Cotizador con IA",
   description:
     "Cotiza tu diseño de uñas en segundos con Inteligencia Artificial Multimodal y agenda tu cita en tiempo real en AK NAILS.",
   manifest: "/manifest.json",
+  icons: {
+    icon: "/ak-nails-logo.png",
+    apple: "/ak-nails-logo.png",
+  },
+  openGraph: {
+    title: "AK NAILS | Boutique Nail Studio & Cotizador con IA",
+    description:
+      "Cotiza tu diseño de uñas en segundos con Inteligencia Artificial Multimodal y agenda tu cita en tiempo real en AK NAILS.",
+    images: ["/ak-nails-logo-full.jpg"],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
