@@ -26,6 +26,7 @@ import {
 } from "@/lib/pricing-matrix";
 import type { TimeSlot } from "@/app/api/availability/route";
 import type { BookingRecord } from "@/lib/server-db";
+import { AkNailsWordmark } from "./AkNailsWordmark";
 
 interface BookingDrawerModalProps {
   isOpen: boolean;
@@ -419,8 +420,10 @@ export function BookingDrawerModal({
                   {(paymentMethod === "yape" || paymentMethod === "plin") && (
                     <div className="p-3.5 rounded-leaf-sm bg-marble-warm border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="space-y-1">
-                        <span className="text-xs font-semibold text-espresso block">
-                          Número oficial {paymentMethod.toUpperCase()} AK NAILS:{" "}
+                        <span className="text-xs font-semibold text-espresso inline-flex flex-wrap items-baseline gap-1">
+                          <span>Número oficial {paymentMethod.toUpperCase()}</span>
+                          <AkNailsWordmark size="xs" />
+                          <span>:</span>
                           <strong className="text-rosegold-dark">
                             {SALON_YAPE_PLIN_NUMBER}
                           </strong>
@@ -505,9 +508,12 @@ export function BookingDrawerModal({
                         className="w-14 h-14 rounded-full object-cover border border-gold/60 shadow-sm bg-marble shrink-0"
                       />
                       <div>
-                        <span className="font-vibes text-3xl text-rosegold block leading-none">
-                          AK Nails Boutique
-                        </span>
+                        <div className="flex items-baseline gap-2">
+                          <AkNailsWordmark size="lg" />
+                          <span className="font-vibes text-2xl text-rosegold">
+                            Boutique
+                          </span>
+                        </div>
                         <span className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-espresso-muted font-bold block mt-1">
                           Voucher Oficial de Reserva · #{confirmation.bookingCode}
                         </span>

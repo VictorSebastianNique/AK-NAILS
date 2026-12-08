@@ -29,6 +29,7 @@ import {
 } from "@/lib/pricing-matrix";
 import { AKNailsVisionAnalysis } from "@/lib/ai-vision-schema";
 import { InteractiveNailHandSvg } from "./InteractiveNailHandSvg";
+import { AkNailsWordmark } from "./AkNailsWordmark";
 
 interface AiQuoterSectionProps {
   matrix: PricingMatrix;
@@ -876,8 +877,9 @@ export function AiQuoterSection({
         <div className="lg:col-span-5 luxury-card rounded-leaf p-6 sm:p-7 lg:sticky lg:top-24 space-y-5">
           <div className="flex items-center justify-between border-b border-gold/30 pb-4">
             <div>
-              <span className="font-montserrat text-[10px] uppercase tracking-[0.22em] text-gold-dark font-bold block">
-                Motor Determinista AK NAILS
+              <span className="font-montserrat text-[10px] uppercase tracking-[0.22em] text-gold-dark font-bold inline-flex items-baseline gap-1.5">
+                <span>Motor Determinista</span>
+                <AkNailsWordmark size="xs" />
               </span>
               <h3 className="font-playfair text-2xl font-semibold text-espresso">
                 Tu Cotización Exacta

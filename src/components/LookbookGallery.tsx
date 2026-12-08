@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Sparkles, CalendarCheck, Clock, Wand2 } from "lucide-react";
 import { LOOKBOOK_ITEMS, LookbookItem } from "@/lib/lookbook-data";
+import { AkNailsWordmark } from "@/components/AkNailsWordmark";
 import {
   calculateDeterministicQuote,
   PricingMatrix,
@@ -43,11 +44,9 @@ export function LookbookGallery({
           <span className="font-montserrat text-xs uppercase tracking-[0.26em] text-rosegold-dark font-semibold block mb-1.5">
             Lookbook Editorial · Inspiración Real
           </span>
-          <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-espresso">
-            Colección Signature{" "}
-            <span className="font-vibes text-4xl sm:text-5xl text-rosegold font-normal">
-              AK Nails
-            </span>
+          <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-espresso flex flex-wrap items-baseline gap-x-2.5">
+            <span>Colección Signature</span>
+            <AkNailsWordmark size="xl" />
           </h2>
         </div>
 

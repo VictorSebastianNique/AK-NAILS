@@ -30,6 +30,7 @@ import {
   GEMINI_VISION_RESPONSE_SCHEMA,
 } from "@/lib/ai-vision-schema";
 import type { BookingRecord } from "@/lib/server-db";
+import { AkNailsWordmark } from "./AkNailsWordmark";
 
 interface AdminPanelModalProps {
   isOpen: boolean;
@@ -224,8 +225,10 @@ export function AdminPanelModal({
                   className="w-12 h-12 rounded-full object-cover border border-gold/60 shadow-sm bg-marble shrink-0"
                 />
                 <div>
-                  <span className="font-montserrat text-[10px] uppercase tracking-[0.22em] text-rosegold-dark font-bold block">
-                    Panel Administrativo · AK NAILS Studio
+                  <span className="font-montserrat text-[10px] uppercase tracking-[0.22em] text-rosegold-dark font-bold inline-flex items-baseline gap-1.5">
+                    <span>Panel Administrativo ·</span>
+                    <AkNailsWordmark size="xs" />
+                    <span>Studio</span>
                   </span>
                   <h3 className="font-playfair text-2xl font-semibold text-espresso">
                     Editor de Precios, Adelantos, Agenda y Motor IA

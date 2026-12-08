@@ -69,6 +69,22 @@ body {
   box-shadow: 0 14px 40px -10px rgba(43, 27, 24, 0.08);
 }
 
+/* Tipografía y acabado metálico oro rosa idéntico al logo oficial AK NAILS */
+.ak-logo-metallic {
+  background: linear-gradient(
+    135deg,
+    #9e6253 0%,
+    #cf917f 26%,
+    #ecc8ba 48%,
+    #c59d6d 74%,
+    #965c4d 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(43, 27, 24, 0.16));
+}
+
 /* Estilizado de barra deslizante (Slider de largo de uñas) */
 input[type="range"].ak-slider {
   -webkit-appearance: none;

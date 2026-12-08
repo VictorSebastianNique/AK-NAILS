@@ -24,6 +24,7 @@ import { ServiceCatalogSection } from "@/components/ServiceCatalogSection";
 import { BookingDrawerModal } from "@/components/BookingDrawerModal";
 import { AdminPanelModal } from "@/components/AdminPanelModal";
 import { AkConciergeChat } from "@/components/AkConciergeChat";
+import { AkNailsWordmark } from "@/components/AkNailsWordmark";
 
 export default function HomePage() {
   const [matrix, setMatrix] = useState<PricingMatrix>(DEFAULT_PRICING_MATRIX);
@@ -126,10 +127,8 @@ export default function HomePage() {
               alt="AK NAILS Logo Oficial"
               className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border border-gold/60 shadow-sm group-hover:scale-105 transition-transform bg-marble"
             />
-            <div>
-              <span className="font-playfair font-bold text-lg sm:text-xl tracking-[0.18em] text-espresso block leading-none">
-                AK NAILS
-              </span>
+            <div className="flex flex-col">
+              <AkNailsWordmark size="lg" />
               <span className="font-montserrat text-[9px] uppercase tracking-[0.28em] text-rosegold-dark block mt-0.5">
                 Boutique Nail Studio
               </span>
@@ -360,8 +359,9 @@ export default function HomePage() {
               className="w-11 h-11 rounded-full object-cover border border-gold/60 shadow-sm bg-marble"
             />
             <div>
-              <p className="font-playfair font-semibold text-espresso text-sm">
-                AK NAILS · Boutique Nail Studio
+              <p className="font-playfair font-semibold text-espresso text-sm flex items-center gap-1.5">
+                <AkNailsWordmark size="sm" />
+                <span>· Boutique Nail Studio</span>
               </p>
               <p className="text-[11px] text-espresso-muted flex items-center gap-1">
                 <MapPin className="w-3 h-3 text-rosegold-dark" /> Lima, Perú ·

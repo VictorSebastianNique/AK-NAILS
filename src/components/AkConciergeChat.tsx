@@ -19,6 +19,7 @@ import {
   RemovalId,
   TechniqueId,
 } from "@/lib/pricing-matrix";
+import { AkNailsWordmark } from "./AkNailsWordmark";
 
 interface AkConciergeChatProps {
   matrix: PricingMatrix;
@@ -207,7 +208,7 @@ export function AkConciergeChat({
             className="fixed bottom-20 lg:bottom-20 right-4 z-50 w-[92vw] max-w-[380px] rounded-leaf bg-marble border-2 border-gold shadow-2xl overflow-hidden flex flex-col max-h-[78vh] font-poppins"
           >
             {/* Cabecera del Chat */}
-            <div className="bg-rosegold-metallic px-4 py-3.5 flex items-center justify-between border-b border-gold/40">
+            <div className="bg-marble-rose/95 px-4 py-3.5 flex items-center justify-between border-b border-gold/50">
               <div className="flex items-center gap-2.5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -216,10 +217,13 @@ export function AkConciergeChat({
                   className="w-9 h-9 rounded-full object-cover border border-gold bg-marble shadow-sm"
                 />
                 <div>
-                  <span className="font-playfair font-bold text-sm text-espresso block leading-none">
-                    AK Concierge IA
+                  <span className="inline-flex items-baseline gap-1.5 leading-none">
+                    <AkNailsWordmark size="sm" />
+                    <span className="font-montserrat text-[10px] uppercase tracking-[0.16em] font-semibold text-espresso">
+                      Concierge IA
+                    </span>
                   </span>
-                  <span className="text-[10px] text-espresso-soft">
+                  <span className="text-[10px] text-espresso-soft block mt-0.5">
                     Asesora de Diseño &amp; Precios en Vivo
                   </span>
                 </div>
@@ -249,7 +253,19 @@ export function AkConciergeChat({
                         : "bg-marble-rose/80 text-espresso border border-gold/40 rounded-bl-xs"
                     }`}
                   >
-                    <p>{m.text}</p>
+                    <p>
+                      {m.id === "welcome" ? (
+                        <>
+                          Hola bella ✨ Soy tu asesora virtual de{" "}
+                          <AkNailsWordmark size="xs" className="mx-0.5" />.
+                          Cuéntame con tus palabras qué diseño te gustaría (ej.
+                          &apos;Uñas almendradas medianas con efecto glaseado y
+                          2 flores&apos;) y armaré tu cotización al instante.
+                        </>
+                      ) : (
+                        m.text
+                      )}
+                    </p>
                     {m.appliedQuoteSummary && (
                       <div className="mt-2 p-2.5 rounded-xl bg-white/95 border border-gold/40 space-y-1.5">
                         <p className="text-[11px] font-semibold text-espresso">
